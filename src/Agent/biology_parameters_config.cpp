@@ -89,6 +89,8 @@ void apply_biology_parameters(const BiologyParametersConfig &cfg) {
       static_cast<float>(fb.migration.elasticity_effect);
   Fibroblast::migration[Fibroblast::MIGRATION_BASELINE_SPEED] =
       static_cast<float>(fb.migration.baseline_speed);
+  Fibroblast::migration[Fibroblast::MIGRATION_CHEMOTAXIS_PROBABILITY] =
+      static_cast<float>(fb.migration.chemotaxis_probability);
 
   // k3, k4
   Fibroblast::viability[Fibroblast::VIABILITY_TIME_EFFECT] =

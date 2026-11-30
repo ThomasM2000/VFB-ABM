@@ -45,8 +45,7 @@
      /* Per-tick agent behaviour, ordered as in Figure 1B/1C. */
      void cellFunction();
  
-     /** Migration: move along the chemotactic gradient at the speed given by
-      *  the migration-speed hook (Table 3, rule 1). */
+     /** Migration: each of the speed steps follows the TGF gradient with probability p_c, otherwise a random step (Table 3, rule 1).*/
      virtual void cellSniff() final;
  
      /** Proliferation: Table 3, rule 3. */
@@ -87,8 +86,9 @@
      /** Senescence cap: cells stop dividing after this many doublings. */
      virtual int get_max_doublings();
      /* ------------------------- Agent-rule hooks ------------------------- */
-     /** Table 3 rule 1, v = -k1 ln(E) + k2, returned in patches/tick. */
+     /** Table 3 rule 1, v = -k1 ln(G') + k2, returned in patches/tick. */
      virtual float get_migration_speed();
+     virtual float get_chemotaxis_probability();
      /** Table 3 rule 2, vr = k3 ln(t) + k4: the percentage of live cells in the
       *  total population at day t (Chen & Thibeault 2010, Fig. 5). */
      virtual float get_viability_rate(double t_days);
@@ -130,6 +130,7 @@
    enum MigrationIdx {
      MIGRATION_ELASTICITY_EFFECT = 0,  // k1
      MIGRATION_BASELINE_SPEED,         // k2
+     MIGRATION_CHEMOTAXIS_PROBABILITY, // p_c
      MIGRATION_COUNT
    };
    static_assert(sizeof(MigrationParams) / sizeof(double) == MIGRATION_COUNT,
@@ -283,6 +284,7 @@
  
    protected:
      float get_migration_speed() override;
+     float get_chemotaxis_probability() override;
      float get_viability_rate(double t_days) override;
      float get_prolif_prob() override;
      bool should_activate(float patchTGF) override;

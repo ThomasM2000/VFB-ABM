@@ -77,3 +77,4 @@ Parameter Number,Parameter Name,Symbol,Mean,SD,Lower,Upper,Type,Vary?
 78,pore_size.baseline,c19,138.1,683.595,13.81,1381,1,
 79,proliferation.kappa,kappa,2.09,,1.2,4,4,
 80,activation.synthesis_multiplier,m_act,1,,,,,N
+81,migration.chemotaxis_probability,p_c,0.5,,0,1,4,

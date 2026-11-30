@@ -340,14 +340,20 @@ void Cell::cellFunction() {
 }
 
 
+/* Table 3, rule 1, one decision per step (Nicole, Nov 24). For each of the
+ * `speed` steps: with probability p_c, move to the neighbouring patch with the
+ * highest TGF if it holds more TGF than the current patch; otherwise (not
+ * chosen, no higher neighbour, or that patch occupied) take a random step.
+ * p_c = 1: every step tries the gradient first; p_c = 0: pure random walk. */
 void Cell::cellSniff() {
 	int speed = static_cast<int>(this->get_migration_speed());
 	if (speed < 1) return;                 // slower than one patch this tick
-  
-	if (this->moveTowardChemotaxis(speed)) return;
-  
-	for (int step = 0; step < speed; step++)
-	  	this->wiggle();
+
+	const float p_c = this->get_chemotaxis_probability();
+	for (int step = 0; step < speed; step++) {
+		if (Agent::rollProb(p_c) && this->moveTowardChemotaxis(1)) continue;
+		this->wiggle();
+	}
 }
 
 void Cell::die() {
@@ -466,6 +472,7 @@ int Cell::get_max_doublings() { return 100; }   // ihVFF, passage 6-10
 
 
 float Cell::get_migration_speed()          { return 0; }
+float Cell::get_chemotaxis_probability()   { return 0; }
 float Cell::get_viability_rate(double)     { return 100; }
 float Cell::get_prolif_prob()              { return 0; }
 bool  Cell::should_activate(float)         { return false; }
@@ -563,6 +570,12 @@ float Fibroblast::get_migration_speed() {
    * cached in a shared static (which would race under OpenMP). */
 	return Agent::rollDice((patches - floor(patches)) * 100.f) ? ceil(patches)
                                                              : floor(patches);
+}
+
+/* Table 3, rule 1: probability that one migration step follows the TGF
+ * gradient (Nicole, Nov 24). No wet-lab value; sampled over [0, 1] in the SA. */
+float Fibroblast::get_chemotaxis_probability() {
+	return Fibroblast::migration[MIGRATION_CHEMOTAXIS_PROBABILITY];
 }
 
 /* Table 3, rule 2:  vr = k3 ln(t) + k4  [% live cells in the total population]. */

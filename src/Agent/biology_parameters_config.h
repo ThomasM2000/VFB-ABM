@@ -17,13 +17,15 @@
 /*                       AGENT RULES  (Manuscript Table 3)                     */
 /* -------------------------------------------------------------------------- */
 
-/** Migration speed: v = -k1 ln(E) + k2   [um/min] */
+/** Migration speed: v = -k1 ln(G') + k2   [um/min]; each step follows the TGF
+ *  gradient with probability p_c, otherwise is a random step */
 struct MigrationParams {
-  double elasticity_effect = 0; // k1
-  double baseline_speed = 0;    // k2
+  double elasticity_effect = 0;      // k1
+  double baseline_speed = 0;         // k2
+  double chemotaxis_probability = 0; // p_c
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(MigrationParams, elasticity_effect,
-                                   baseline_speed)
+                                   baseline_speed, chemotaxis_probability)
 
 /** Viability rate: vr = k3 ln(t) + k4 */
 struct ViabilityParams {

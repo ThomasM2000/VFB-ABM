@@ -33,6 +33,12 @@ TESTS = {
     "migration2x": ("Mean Displacement",
         {B+"migration.baseline_speed": 0, B+"ha_synthesis.move_probability": 0},
         {B+"migration.baseline_speed": 1.73}, "lower", "higher"),
+    # p_c sweep: off = pure random walk (p_c = 0), on = gradient first at every step (p_c = 1).
+    # Expected: cells sit on their own TGF peak when p_c = 1, so displacement drops.
+    "chemotaxis": ("Mean Displacement",
+        {B+"migration.chemotaxis_probability": 0},
+        {B+"migration.chemotaxis_probability": 1},
+        "higher", "lower"),
     "viability": ("Live Cells",
         {B+"viability.time_effect": 0, B+"viability.biomaterial_effect": 100},
         {B+"viability.time_effect": 0, B+"viability.biomaterial_effect": 10}, "higher", "lower"),
