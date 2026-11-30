@@ -384,6 +384,7 @@ public:
   static float totalVolumeML;   // Construct volume, mL
 
   static float liveCells, deadCells, deletedCells, prevCells;
+  static float carryingCapacity;  // K = κ × N0, live cells; <= 0 disables the cap
 
   /****************************************************************
   * BIOMATERIAL-RULE PARAMETERS  (Manuscript Table 4, c1 .. c19) *

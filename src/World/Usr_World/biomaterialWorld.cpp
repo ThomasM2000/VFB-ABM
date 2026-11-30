@@ -46,6 +46,7 @@ unsigned BMWorld::seed = 27000;
 float BMWorld::patchpermm = 0;
 float BMWorld::liveCells = 0;
 float BMWorld::deadCells = 0;
+float BMWorld::carryingCapacity = 0;
 float BMWorld::deletedCells = 0;
 float BMWorld::prevCells = 0;
 
@@ -319,16 +320,17 @@ void BMWorld::initializePatches() {
 
   /* rho_XL = G' / (R T): elastically effective crosslink density from rubber
    * elasticity (Nicole, Oct 26). G' in Pa = J/m^3, so mol/m^3 = umol/mL.
-   * T = 298 K, the room temperature of Vanderhooft's rheology behind G'. */
+   * T = 310.15 K, the 37 °C culture temperature (v13 wet lab), used for every
+   * temperature in the model; G' itself was measured at room temperature. */
   constexpr float R_J_PER_MOL_K = 8.314f;
-  constexpr float T_RHEOLOGY_K  = 298.f;
-  BMWorld::pXL = BMWorld::Gp / (R_J_PER_MOL_K * T_RHEOLOGY_K); 
+  constexpr float T_CULTURE_K = 310.15f;
+  BMWorld::pXL = BMWorld::Gp / (R_J_PER_MOL_K * T_CULTURE_K); 
 
   /* Network mesh size from rubber elasticity, xi = (k_B T / G')^(1/3), in nm
    * (Burla 2020 Eqs. 6-7; Zerdoum 2018; Nicole, Nov 11). Same T as rho_XL. */
   constexpr double KB_J_PER_K = 1.380649e-23;
   BMWorld::xiNm = static_cast<float>(
-      std::cbrt(KB_J_PER_K * T_RHEOLOGY_K / BMWorld::Gp) * 1e9);
+      std::cbrt(KB_J_PER_K * T_CULTURE_K / BMWorld::Gp) * 1e9);
  
 
   /* p = -c17 HAww^2 + c18 HAww + c19   [um] */
@@ -496,6 +498,9 @@ void BMWorld::initializeCells() {
   if (seedCount > available) seedCount = available;
   this->initialCells[0] = seedCount;
 
+  BMWorld::carryingCapacity =
+    Fibroblast::proliferation[Fibroblast::PROLIFERATION_KAPPA] * seedCount;
+  cout << "Carrying capacity K = " << BMWorld::carryingCapacity << " live cells" << endl;
   cout << "Construct volume: " << BMWorld::totalVolumeML << " mL" << endl;
   cout << "Seeding " << seedCount << " fibroblasts ("
        << (seedCount / BMWorld::totalVolumeML) << " cells/mL)" << endl;
@@ -1257,6 +1262,7 @@ void BMWorld::sproutAgentInWorld(int num, int patchType,
                 + BMWorld::MassLoss[MASSLOSS_HA_EFFECT] * BMWorld::HAww        // c15
                 + BMWorld::MassLoss[MASSLOSS_BASELINE];                        // c16
     if (w_t < 0.f) w_t = 0.f;
+    if (w_t > 100.f) w_t = 100.f;   // a fraction of the polymer cannot exceed 100 %
     BMWorld::massLoss = w_t;
   }
 

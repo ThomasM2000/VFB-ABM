@@ -58,12 +58,12 @@ Parameter Number,Parameter Name,Symbol,Mean,SD,Lower,Upper,Type,Vary?
 57,ha_synthesis.move_probability,k57,0.5,0.475,0.05,1.0,1,
 58,ha_synthesis.same_patch_probability,k58,0.05,0.2475,0.005,0.5,1,
 59,ha_synthesis.same_patch_effect,k59,10.0,49.5,1,100,1,
-60,elastic_modulus.polymer_ha_interaction,c1,0.1416,,,,,N
-61,elastic_modulus.ha_concentration,c2,0.0376,,,,,N
-62,elastic_modulus.polymer_concentration,c3,0.6396,,,,,N
-63,elastic_modulus.ha_crosslinker_interaction,c4,1333.2,,,,,N
-64,elastic_modulus.crosslinker_concentration,c5,8.16,,,,,N
-65,elastic_modulus.baseline,c6,0,,,,,N
+60,elastic_modulus.polymer_ha_interaction,c1,0.1416,0.70092,0.01416,1.416,1,
+61,elastic_modulus.ha_concentration,c2,0.0376,0.18612,0.00376,0.376,1,
+62,elastic_modulus.polymer_concentration,c3,0.6396,3.16602,0.06396,6.396,1,
+63,elastic_modulus.ha_crosslinker_interaction,c4,1333.2,6599.34,133.32,13332,1,
+64,elastic_modulus.crosslinker_concentration,c5,8.16,40.392,0.816,81.6,1,
+65,elastic_modulus.baseline,c6,0,5,0,10,4,
 68,swell_ratio.ha_time_effect,c9,0.4,1.98,0.04,4,1,
 69,swell_ratio.time_effect,c10,0.4,1.98,0.04,4,1,
 70,swell_ratio.ha_effect,c11,3.0,14.85,0.3,30,1,
@@ -75,5 +75,5 @@ Parameter Number,Parameter Name,Symbol,Mean,SD,Lower,Upper,Type,Vary?
 76,pore_size.ha_quadratic_effect,c17,345.2,1708.74,34.52,3452,1,
 77,pore_size.ha_linear_effect,c18,309.9,1534.01,30.99,3099,1,
 78,pore_size.baseline,c19,138.1,683.595,13.81,1381,1,
-79,proliferation.carrying_capacity_per_mL,K,500000,375000,250000,1000000,1
+79,proliferation.kappa,kappa,2.09,,1.2,4,4,
 80,activation.synthesis_multiplier,m_act,1,,,,,N

@@ -68,8 +68,8 @@ TESTS = {
         {B+"activation.independent_probability": 0.05},
         "lower", "higher"),
     "growth_cap": ("Total Cells",
-        {B+"proliferation.carrying_capacity_per_mL": 1},      # cap ~0: no divisions
-        {B+"proliferation.carrying_capacity_per_mL": 1e30},   # cap ~1: no limit
+        {B+"proliferation.kappa": 1e-6},   # K ≈ 0: no divisions
+        {B+"proliferation.kappa": 1e30},   # cap ≈ 1: no limit
         "lower", "higher"),
     "collagen_xb10": ("Collagen",
         {B+"collagen_synthesis.baseline": 0, B+"collagen_synthesis.equal_frag_offset": 0,

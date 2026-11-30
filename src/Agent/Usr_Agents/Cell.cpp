@@ -449,11 +449,13 @@ int Cell::get_max_doublings() { return 100; }   // ihVFF, passage 6-10
 
 	const double tick_h = Agent::agentWorldPtr->tick_interval_minutes() / 60.0;
 	double p_tick = prolif * (tick_h / k6_h);          // % per tick
-	/* Growth cap: p_tick x (1 - N/K). N = live + cumulative dead cells, the
-	 * quantity PicoGreen measures and K is read from; K <= 0 disables the cap. */
-	const double K = Fibroblast::proliferation[Fibroblast::PROLIFERATION_CARRYING_CAPACITY] * BMWorld::totalVolumeML;
+	/* Growth cap: p_tick x (1 - N/K). N = live cells (dead cells do not compete
+	 * for space or nutrients); K = κ × N0, set in initializeCells(); K <= 0
+	 * disables the cap (Nicole, Nov 24). Total cells (live + dead) is still the
+	 * output compared with PicoGreen. */
+	const double K = BMWorld::carryingCapacity;
 	if (K > 0.0) {
-		const double N = BMWorld::liveCells + BMWorld::deadCells;
+		const double N = BMWorld::liveCells;
 		p_tick *= std::max(0.0, 1.0 - N / K);
 	}
 
