@@ -743,7 +743,7 @@ void Fibroblast::create_collagen() {
 	// 					- Fibroblast::collagenSynth[COLLAGEN_MESH_EFFECT] * BMWorld::meshSize  // k34
 	// 					- Fibroblast::collagenSynth[COLLAGEN_ELASTICITY_EFFECT] * BMWorld::E_Pa;  // k35
 
-	const float col_b = Fibroblast::collagenSynth[COLLAGEN_BASELINE] * this->stiffness_factor(); // k33
+	const float col_b = Fibroblast::collagenSynth[COLLAGEN_BASELINE]; // k33
   
 	const float col =
 		col_b * Fibroblast::collagenSynth[COLLAGEN_ACTIVATING_STRENGTH]              // k36
@@ -766,7 +766,9 @@ void Fibroblast::create_collagen() {
 			 + col / safe_denominator(Fibroblast::collagenSynth[COLLAGEN_CHEMICAL_EFFECT]); // k43
 	}
   
-	this->depositCollagen(this->synthesis_multiplier() * rate * frac);
+	/* Stiffness modifier on the total output (Nicole, Nov 24): the rate is set by
+	 * k41/k42, not Col_b, so scaling Col_b alone would leave collagen unchanged. */
+	this->depositCollagen(this->synthesis_multiplier() * this->stiffness_factor() * rate * frac);
 
 }
 

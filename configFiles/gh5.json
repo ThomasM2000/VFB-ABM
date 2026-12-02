@@ -147,12 +147,12 @@
         "high_frag_ratio_effect": 50, // k39
         "equal_frag_ratio_effect": 25, // k40
         "equal_frag_offset": 2, // k41
-        "baseline_rate": 10, // k42
+        "baseline_rate": 1.4, // k42
         "chemical_effect": 5 // k43
       },
       "elastin_synthesis": {
         "description": "Eln_b = k44 - k45 mesh - k46 E; Eln = Eln_b ((k47 log10(1+TGF)+k48)/(k49 (1+FGF+TNF)) + k50). Uses the k32 interval.",
-        "baseline": 55.7, // k44
+        "baseline": 0.27, // k44
         // "mesh_effect": 4.702, // k45
         // "elasticity_effect": 0.0009759, // k46 (Table 5)
         "activating_strength": 1, // k47
@@ -163,7 +163,7 @@
       "ha_synthesis": {
         "description": "HA_b = k52 - k53 mesh + k54 E; HA = HA_b (k55 log10(1+TGF+TNF+FGF) + k56); move+deposit with prob HA+k57, deposit here with prob k58 + HA/k59",
         "hours_between": 1, // k51
-        "baseline": 0, // k52
+        "baseline": 0.039, // k52
         // "mesh_effect": 0.9942, // k53
         // "elasticity_effect": 0.0003109, // k54 (Table 5)
         "activating_strength": 1, // k55
