@@ -138,9 +138,9 @@
       "collagen_synthesis": {
         "description": "Col_b = k33 - k34 mesh - k35 E; Col = Col_b k36 (log10(1+TGF+IL6)+k37)/(1+FGF+k38 IL8); rate branches on HAf vs HAn via k39..k43",
         "hours_between": 12, // k32
-        "baseline": 892.2, // k33
-        "mesh_effect": 25.54, // k34
-        "elasticity_effect": 0.002429, // k35
+        "baseline": 200.7, // k33
+        // "mesh_effect": 25.54, // k34
+        // "elasticity_effect": 0.002429, // k35
         "activating_strength": 1, // k36
         "activating_offset": 0, // k37
         "il8_effect": 0.01, // k38
@@ -152,9 +152,9 @@
       },
       "elastin_synthesis": {
         "description": "Eln_b = k44 - k45 mesh - k46 E; Eln = Eln_b ((k47 log10(1+TGF)+k48)/(k49 (1+FGF+TNF)) + k50). Uses the k32 interval.",
-        "baseline": 183.4, // k44
-        "mesh_effect": 4.702, // k45
-        "elasticity_effect": 0.0009759, // k46 (Table 5)
+        "baseline": 55.7, // k44
+        // "mesh_effect": 4.702, // k45
+        // "elasticity_effect": 0.0009759, // k46 (Table 5)
         "activating_strength": 1, // k47
         "activating_offset": 0, // k48
         "inhibitory_strength": 25, // k49
@@ -163,14 +163,19 @@
       "ha_synthesis": {
         "description": "HA_b = k52 - k53 mesh + k54 E; HA = HA_b (k55 log10(1+TGF+TNF+FGF) + k56); move+deposit with prob HA+k57, deposit here with prob k58 + HA/k59",
         "hours_between": 1, // k51
-        "baseline": 16.68, // k52
-        "mesh_effect": 0.9942, // k53
-        "elasticity_effect": 0.0003109, // k54 (Table 5)
+        "baseline": 0, // k52
+        // "mesh_effect": 0.9942, // k53
+        // "elasticity_effect": 0.0003109, // k54 (Table 5)
         "activating_strength": 1, // k55
         "activating_offset": 0, // k56
         "move_probability": 0.5, // k57
         "same_patch_probability": 0.05, // k58
         "same_patch_effect": 10 // k59
+      },
+      "ecm_stiffness": {
+        "description": "X = X_b (1 + beta (G' - G'_ref)/G'_ref) for collagen, elastin and HA; beta = 0 in Aim 1 (fixed, not in SA or calibration)",
+        "beta": 0,
+        "g_ref_pa": 217 // GH5
       }
     },
     "biomaterial": {

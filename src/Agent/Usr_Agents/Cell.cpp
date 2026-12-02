@@ -34,6 +34,7 @@ float Fibroblast::activation_params[Fibroblast::ACTIVATION_COUNT]    = {};
 float Fibroblast::collagenSynth  [Fibroblast::COLLAGEN_SYNTH_COUNT]  = {};
 float Fibroblast::elastinSynth   [Fibroblast::ELASTIN_SYNTH_COUNT]   = {};
 float Fibroblast::haSynth        [Fibroblast::HA_SYNTH_COUNT]        = {};
+float Fibroblast::ecmStiffness[Fibroblast::ECM_STIFFNESS_COUNT] = {};
 
 static inline float safe_denominator(float d) { return (d > 1e-6f) ? d : 1e-6f; }
 static inline float safe_log10_arg(float a)   { return (a > 1.f) ? a : 1.f; }
@@ -650,6 +651,16 @@ float Fibroblast::synthesis_multiplier() const {
 		: 1.f;
 }
 
+/* X = X_b (1 + beta (G' - G'_ref)/G'_ref) (Nicole, Nov 24). beta = 0 in Aim 1,
+ * so X = X_b. Multiplicative, so X stays >= 0 (Liao's additive form made HA_b < 0). */
+float Fibroblast::stiffness_factor() const {
+	const float g_ref = Fibroblast::ecmStiffness[ECM_STIFFNESS_G_REF];
+	if (g_ref <= 0.f) return 1.f;
+	const float s = 1.f + Fibroblast::ecmStiffness[ECM_STIFFNESS_BETA]
+	                    * (BMWorld::Gp - g_ref) / g_ref;
+	return s > 0.f ? s : 0.f;
+}
+
 
 /* Table 3, rule 10: deactivate with probability k31. */
 bool Fibroblast::should_deactivate() {
@@ -728,9 +739,11 @@ void Fibroblast::create_collagen() {
 	const float lFGF = this->patchChemConcentration(FGF, in);
 	const float lIL8 = this->patchChemConcentration(IL8, in);
   
-	const float col_b = Fibroblast::collagenSynth[COLLAGEN_BASELINE]                 // k33
-						- Fibroblast::collagenSynth[COLLAGEN_MESH_EFFECT] * BMWorld::meshSize  // k34
-						- Fibroblast::collagenSynth[COLLAGEN_ELASTICITY_EFFECT] * BMWorld::E_Pa;  // k35
+	// const float col_b = Fibroblast::collagenSynth[COLLAGEN_BASELINE]                 // k33
+	// 					- Fibroblast::collagenSynth[COLLAGEN_MESH_EFFECT] * BMWorld::meshSize  // k34
+	// 					- Fibroblast::collagenSynth[COLLAGEN_ELASTICITY_EFFECT] * BMWorld::E_Pa;  // k35
+
+	const float col_b = Fibroblast::collagenSynth[COLLAGEN_BASELINE] * this->stiffness_factor(); // k33
   
 	const float col =
 		col_b * Fibroblast::collagenSynth[COLLAGEN_ACTIVATING_STRENGTH]              // k36
@@ -773,9 +786,11 @@ void Fibroblast::create_elastin() {
 	const float lFGF = this->patchChemConcentration(FGF, in);
 	const float lTNF = this->patchChemConcentration(TNF, in);
   
-	const float eln_b = Fibroblast::elastinSynth[ELASTIN_BASELINE]                    // k44
-						- Fibroblast::elastinSynth[ELASTIN_MESH_EFFECT] * BMWorld::meshSize // k45
-						- Fibroblast::elastinSynth[ELASTIN_ELASTICITY_EFFECT] * BMWorld::E_Pa; // k46
+	// const float eln_b = Fibroblast::elastinSynth[ELASTIN_BASELINE]                    // k44
+	// 					- Fibroblast::elastinSynth[ELASTIN_MESH_EFFECT] * BMWorld::meshSize // k45
+	// 					- Fibroblast::elastinSynth[ELASTIN_ELASTICITY_EFFECT] * BMWorld::E_Pa; // k46
+
+	const float eln_b = Fibroblast::elastinSynth[ELASTIN_BASELINE] * this->stiffness_factor();   // k44
   
 	const float eln =
 		eln_b * ((Fibroblast::elastinSynth[ELASTIN_ACTIVATING_STRENGTH]               // k47
@@ -815,9 +830,11 @@ void Fibroblast::create_ha() {
 	const float lFGF = this->patchChemConcentration(FGF, in);
 	const float lHA  = Agent::agentECMPtr[in].HA[read_t];
   
-	const float ha_b = Fibroblast::haSynth[HA_BASELINE]                          // k52
-					   - Fibroblast::haSynth[HA_MESH_EFFECT] * BMWorld::meshSize // k53
-					   + Fibroblast::haSynth[HA_ELASTICITY_EFFECT] * BMWorld::E_Pa; // k54
+	// const float ha_b = Fibroblast::haSynth[HA_BASELINE]                          // k52
+	// 				   - Fibroblast::haSynth[HA_MESH_EFFECT] * BMWorld::meshSize // k53
+	// 				   + Fibroblast::haSynth[HA_ELASTICITY_EFFECT] * BMWorld::E_Pa; // k54
+
+	const float ha_b  = Fibroblast::haSynth[HA_BASELINE] * this->stiffness_factor();             // k52
   
 	const float ha = this->synthesis_multiplier()
 		* ha_b * (Fibroblast::haSynth[HA_ACTIVATING_STRENGTH]         // k55

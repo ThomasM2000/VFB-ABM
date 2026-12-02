@@ -368,7 +368,7 @@ public:
   static float Gp;         // Shear storage modulus G', Pa
   static float E_Pa;     // Elastic modulus, Pa
   static float poreWidth; // p, pore size, um
-  static float meshSize;  // mesh = xi (nm), read by k34/k45/k53
+  static float meshSize;  // mesh = xi (nm), reported only, no rules read it
   static float xiNm;      // network mesh size from rubber elasticity, nm
   static float Q;         // Swelling ratio, % w/w
   static float massLoss;  // w_l, dry-weight (polymer) loss, %; reported only

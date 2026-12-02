@@ -177,10 +177,10 @@ void apply_biology_parameters(const BiologyParametersConfig &cfg) {
       static_cast<float>(fb.collagen_synthesis.hours_between);
   Fibroblast::collagenSynth[Fibroblast::COLLAGEN_BASELINE] =
       static_cast<float>(fb.collagen_synthesis.baseline);
-  Fibroblast::collagenSynth[Fibroblast::COLLAGEN_MESH_EFFECT] =
-      static_cast<float>(fb.collagen_synthesis.mesh_effect);
-  Fibroblast::collagenSynth[Fibroblast::COLLAGEN_ELASTICITY_EFFECT] =
-      static_cast<float>(fb.collagen_synthesis.elasticity_effect);
+//   Fibroblast::collagenSynth[Fibroblast::COLLAGEN_MESH_EFFECT] =
+//       static_cast<float>(fb.collagen_synthesis.mesh_effect);
+//   Fibroblast::collagenSynth[Fibroblast::COLLAGEN_ELASTICITY_EFFECT] =
+//       static_cast<float>(fb.collagen_synthesis.elasticity_effect);
   Fibroblast::collagenSynth[Fibroblast::COLLAGEN_ACTIVATING_STRENGTH] =
       static_cast<float>(fb.collagen_synthesis.activating_strength);
   Fibroblast::collagenSynth[Fibroblast::COLLAGEN_ACTIVATING_OFFSET] =
@@ -201,10 +201,10 @@ void apply_biology_parameters(const BiologyParametersConfig &cfg) {
   // k44 .. k50
   Fibroblast::elastinSynth[Fibroblast::ELASTIN_BASELINE] =
       static_cast<float>(fb.elastin_synthesis.baseline);
-  Fibroblast::elastinSynth[Fibroblast::ELASTIN_MESH_EFFECT] =
-      static_cast<float>(fb.elastin_synthesis.mesh_effect);
-  Fibroblast::elastinSynth[Fibroblast::ELASTIN_ELASTICITY_EFFECT] =
-      static_cast<float>(fb.elastin_synthesis.elasticity_effect);
+//   Fibroblast::elastinSynth[Fibroblast::ELASTIN_MESH_EFFECT] =
+//       static_cast<float>(fb.elastin_synthesis.mesh_effect);
+//   Fibroblast::elastinSynth[Fibroblast::ELASTIN_ELASTICITY_EFFECT] =
+//       static_cast<float>(fb.elastin_synthesis.elasticity_effect);
   Fibroblast::elastinSynth[Fibroblast::ELASTIN_ACTIVATING_STRENGTH] =
       static_cast<float>(fb.elastin_synthesis.activating_strength);
   Fibroblast::elastinSynth[Fibroblast::ELASTIN_ACTIVATING_OFFSET] =
@@ -219,10 +219,10 @@ void apply_biology_parameters(const BiologyParametersConfig &cfg) {
       static_cast<float>(fb.ha_synthesis.hours_between);
   Fibroblast::haSynth[Fibroblast::HA_BASELINE] =
       static_cast<float>(fb.ha_synthesis.baseline);
-  Fibroblast::haSynth[Fibroblast::HA_MESH_EFFECT] =
-      static_cast<float>(fb.ha_synthesis.mesh_effect);
-  Fibroblast::haSynth[Fibroblast::HA_ELASTICITY_EFFECT] =
-      static_cast<float>(fb.ha_synthesis.elasticity_effect);
+//   Fibroblast::haSynth[Fibroblast::HA_MESH_EFFECT] =
+//       static_cast<float>(fb.ha_synthesis.mesh_effect);
+//   Fibroblast::haSynth[Fibroblast::HA_ELASTICITY_EFFECT] =
+//       static_cast<float>(fb.ha_synthesis.elasticity_effect);
   Fibroblast::haSynth[Fibroblast::HA_ACTIVATING_STRENGTH] =
       static_cast<float>(fb.ha_synthesis.activating_strength);
   Fibroblast::haSynth[Fibroblast::HA_ACTIVATING_OFFSET] =
@@ -233,6 +233,11 @@ void apply_biology_parameters(const BiologyParametersConfig &cfg) {
       static_cast<float>(fb.ha_synthesis.same_patch_probability);
   Fibroblast::haSynth[Fibroblast::HA_SAME_PATCH_EFFECT] =
       static_cast<float>(fb.ha_synthesis.same_patch_effect);
+
+  Fibroblast::ecmStiffness[Fibroblast::ECM_STIFFNESS_BETA] =
+      static_cast<float>(fb.ecm_stiffness.beta);
+  Fibroblast::ecmStiffness[Fibroblast::ECM_STIFFNESS_G_REF] =
+      static_cast<float>(fb.ecm_stiffness.g_ref_pa);
 
   /* ---- Biomaterial rules: Manuscript Table 4, parameters c1 .. c19 ---- */
   const auto &bm = cfg.biomaterial;

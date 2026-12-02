@@ -132,8 +132,8 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ActivationParams, tgf_intermediate_threshold,
 struct CollagenSynthesisParams {
   double hours_between = 0;            // k32
   double baseline = 0;                 // k33
-  double mesh_effect = 0;              // k34
-  double elasticity_effect = 0;        // k35
+  // double mesh_effect = 0;              // k34
+  // double elasticity_effect = 0;        // k35
   double activating_strength = 0;      // k36
   double activating_offset = 0;        // k37
   double il8_effect = 0;               // k38
@@ -144,8 +144,7 @@ struct CollagenSynthesisParams {
   double chemical_effect = 0;          // k43
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CollagenSynthesisParams, hours_between,
-                                   baseline, mesh_effect, elasticity_effect,
-                                   activating_strength, activating_offset,
+                                   baseline, activating_strength, activating_offset,
                                    il8_effect, high_frag_ratio_effect,
                                    equal_frag_ratio_effect, equal_frag_offset,
                                    baseline_rate, chemical_effect)
@@ -157,15 +156,14 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(CollagenSynthesisParams, hours_between,
  */
 struct ElastinSynthesisParams {
   double baseline = 0;            // k44
-  double mesh_effect = 0;         // k45
-  double elasticity_effect = 0;   // k46
+  // double mesh_effect = 0;         // k45
+  // double elasticity_effect = 0;   // k46
   double activating_strength = 0; // k47
   double activating_offset = 0;   // k48
   double inhibitory_strength = 0; // k49
   double baseline_rate = 0;       // k50
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ElastinSynthesisParams, baseline,
-                                   mesh_effect, elasticity_effect,
                                    activating_strength, activating_offset,
                                    inhibitory_strength, baseline_rate)
 
@@ -179,8 +177,8 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(ElastinSynthesisParams, baseline,
 struct HaSynthesisParams {
   double hours_between = 0;         // k51
   double baseline = 0;              // k52
-  double mesh_effect = 0;           // k53
-  double elasticity_effect = 0;     // k54
+  // double mesh_effect = 0;           // k53
+  // double elasticity_effect = 0;     // k54
   double activating_strength = 0;   // k55
   double activating_offset = 0;     // k56
   double move_probability = 0;      // k57
@@ -188,10 +186,17 @@ struct HaSynthesisParams {
   double same_patch_effect = 0;     // k59
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(HaSynthesisParams, hours_between, baseline,
-                                   mesh_effect, elasticity_effect,
                                    activating_strength, activating_offset,
                                    move_probability, same_patch_probability,
                                    same_patch_effect)
+
+/** Stiffness modifier on every ECM baseline (Nicole, Nov 24):
+ *  X = X_b (1 + beta (G' - G'_ref) / G'_ref). beta = 0 in Aim 1. */
+struct EcmStiffnessParams {
+  double beta = 0;      // dimensionless; 0 in Aim 1, sampled 0-0.5 in Aim 2
+  double g_ref_pa = 0;  // G'_ref, Pa (GH5)
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(EcmStiffnessParams, beta, g_ref_pa)
 
 /** All fibroblast agent rules. */
 struct FibroblastParams {
@@ -207,12 +212,13 @@ struct FibroblastParams {
   CollagenSynthesisParams collagen_synthesis;
   ElastinSynthesisParams elastin_synthesis;
   HaSynthesisParams ha_synthesis;
+  EcmStiffnessParams ecm_stiffness;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(FibroblastParams, migration, viability,
                                    proliferation, tgf_synthesis, fgf_synthesis,
                                    tnf_synthesis, il6_synthesis, il8_synthesis,
                                    activation, collagen_synthesis,
-                                   elastin_synthesis, ha_synthesis)
+                                   elastin_synthesis, ha_synthesis, ecm_stiffness)
 
 /* -------------------------------------------------------------------------- */
 /*                    BIOMATERIAL RULES  (Manuscript Table 4)                  */

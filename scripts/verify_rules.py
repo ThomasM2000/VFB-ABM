@@ -59,11 +59,11 @@ TESTS = {
     "collagen": ("Collagen",
         {B+"collagen_synthesis.baseline": 0, B+"collagen_synthesis.equal_frag_offset": 0,
          B+"collagen_synthesis.baseline_rate": 0},
-        {B+"collagen_synthesis.baseline": 8922, B+"collagen_synthesis.baseline_rate": 100}, "lower", "higher"),
+        {B+"collagen_synthesis.baseline": 2007, B+"collagen_synthesis.baseline_rate": 100}, "lower", "higher"),
     "elastin": ("Elastin", {B+"elastin_synthesis.baseline": 0},
-        {B+"elastin_synthesis.baseline": 1834}, "lower", "higher"),
+        {B+"elastin_synthesis.baseline": 557}, "lower", "higher"),
     "ha": ("HA (", {B+"ha_synthesis.baseline": 0},
-        {B+"ha_synthesis.baseline": 166.8}, "lower", "higher"),
+        {B+"ha_synthesis.baseline": 0}, "lower", "higher"),
     "act_multiplier": ("Collagen",
         {B+"activation.synthesis_multiplier": 0},
         {B+"activation.synthesis_multiplier": 10, B+"activation.independent_probability": 0.05},
@@ -77,15 +77,6 @@ TESTS = {
         {B+"proliferation.kappa": 1e-6},   # K ≈ 0: no divisions
         {B+"proliferation.kappa": 1e30},   # cap ≈ 1: no limit
         "lower", "higher"),
-    "collagen_xb10": ("Collagen",
-        {B+"collagen_synthesis.baseline": 0, B+"collagen_synthesis.equal_frag_offset": 0,
-         B+"collagen_synthesis.baseline_rate": 0},
-        {B+"collagen_synthesis.baseline": 8922, B+"collagen_synthesis.mesh_effect": 255.4,
-         B+"collagen_synthesis.elasticity_effect": 0.02429}, "lower", "higher"),
-    "elastin_xb10": ("Elastin", {B+"elastin_synthesis.baseline": 0},
-        {B+"elastin_synthesis.baseline": 1834, B+"elastin_synthesis.mesh_effect": 47.02,
-         B+"elastin_synthesis.elasticity_effect": 0.009759}, "lower", "higher"),
-        # Table 4 (biomaterial) rules: deterministic, so SD = 0 across seeds.
     "g_prime": ("Shear Storage Modulus",
         {M+"elastic_modulus.ha_crosslinker_interaction": 0},         # c4 = 0
         {M+"elastic_modulus.ha_crosslinker_interaction": 2666.4},    # c4 x2
@@ -109,6 +100,16 @@ TESTS = {
     # D test on the pre-removal D (config x Q_REF): off = x0.1, base = x1, on = x3.
     # Run with --base-dscale 15.71 so the baseline is config x Q_REF too.
     "diffusion_q": ("Total Cells", d_scale(0.1 * Q_REF), d_scale(3 * Q_REF), "lower", "higher"),
+        # beta = 0.5 with G'_ref moved so the factor is 0.75 (off) and 1.5 (on) at GH5 G' = 217.2 Pa
+    "ecm_stiffness": ("Elastin",
+        {B+"ecm_stiffness.beta": 0.5, B+"ecm_stiffness.g_ref_pa": 434.4},
+        {B+"ecm_stiffness.beta": 0.5, B+"ecm_stiffness.g_ref_pa": 108.6},
+        "lower", "higher"),
+    # k33 alone (k41, k42 unchanged): does Col_b move collagen at all? Evidence for Nicole.
+    "col_b_only": ("Collagen",
+        {B+"collagen_synthesis.baseline": 0},
+        {B+"collagen_synthesis.baseline": 2007},
+        "lower", "higher"),
 
 }
 

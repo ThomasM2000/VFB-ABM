@@ -234,8 +234,8 @@
    enum CollagenSynthIdx {
      COLLAGEN_HOURS_BETWEEN = 0,      // k32
      COLLAGEN_BASELINE,               // k33
-     COLLAGEN_MESH_EFFECT,            // k34
-     COLLAGEN_ELASTICITY_EFFECT,      // k35
+    //  COLLAGEN_MESH_EFFECT,            // k34
+    //  COLLAGEN_ELASTICITY_EFFECT,      // k35
      COLLAGEN_ACTIVATING_STRENGTH,    // k36
      COLLAGEN_ACTIVATING_OFFSET,      // k37
      COLLAGEN_IL8_EFFECT,             // k38
@@ -253,8 +253,8 @@
    /** k44 .. k50 - elastin synthesis (shares the k32 interval with collagen). */
    enum ElastinSynthIdx {
      ELASTIN_BASELINE = 0,         // k44
-     ELASTIN_MESH_EFFECT,          // k45
-     ELASTIN_ELASTICITY_EFFECT,    // k46
+    //  ELASTIN_MESH_EFFECT,          // k45
+    //  ELASTIN_ELASTICITY_EFFECT,    // k46
      ELASTIN_ACTIVATING_STRENGTH,  // k47
      ELASTIN_ACTIVATING_OFFSET,    // k48
      ELASTIN_INHIBITORY_STRENGTH,  // k49
@@ -269,8 +269,8 @@
    enum HaSynthIdx {
      HA_HOURS_BETWEEN = 0,       // k51
      HA_BASELINE,                // k52
-     HA_MESH_EFFECT,             // k53
-     HA_ELASTICITY_EFFECT,       // k54
+    //  HA_MESH_EFFECT,             // k53
+    //  HA_ELASTICITY_EFFECT,       // k54
      HA_ACTIVATING_STRENGTH,     // k55
      HA_ACTIVATING_OFFSET,       // k56
      HA_MOVE_PROBABILITY,        // k57
@@ -281,6 +281,15 @@
    static_assert(sizeof(HaSynthesisParams) / sizeof(double) == HA_SYNTH_COUNT,
                  "HaSynthesisParams field count must match Fibroblast::HaSynthIdx");
    static float haSynth[HA_SYNTH_COUNT];
+
+   enum EcmStiffnessIdx {
+     ECM_STIFFNESS_BETA = 0,
+     ECM_STIFFNESS_G_REF,
+     ECM_STIFFNESS_COUNT
+   };
+   static_assert(sizeof(EcmStiffnessParams) / sizeof(double) == ECM_STIFFNESS_COUNT,
+                 "EcmStiffnessParams field count must match Fibroblast::EcmStiffnessIdx");
+   static float ecmStiffness[ECM_STIFFNESS_COUNT];
  
    protected:
      float get_migration_speed() override;
@@ -290,6 +299,7 @@
      bool should_activate(float patchTGF) override;
      bool should_deactivate() override;
      float synthesis_multiplier() const;   // multiplier if activated, else 1
+     float stiffness_factor() const; // 1 + beta (G' - G'_ref)/G'_ref
      void create_cytokines() override;
      void create_collagen() override;
      void create_elastin() override;
