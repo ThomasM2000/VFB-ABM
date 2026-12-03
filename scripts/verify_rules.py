@@ -116,6 +116,30 @@ TESTS = {
         {B+"collagen_synthesis.baseline": 2007},
         "lower", "higher"),
 
+    # Collagen branches (Cell.cpp 759-766). Change one branch's constant at a time:
+    # Collagen moves only if cells actually take that branch.
+    # k39 (HAf > HAn): HAf is always 0, so expected no change (CHECK expected).
+    "col_k39": ("Collagen",
+        {B+"collagen_synthesis.high_frag_ratio_effect": 0},
+        {B+"collagen_synthesis.high_frag_ratio_effect": 500},
+        "lower", "higher"),
+    # k41 (HAf == HAn, i.e. no HA on the patch): changes only while patches have no HA.
+    "col_k41": ("Collagen",
+        {B+"collagen_synthesis.equal_frag_offset": 0},
+        {B+"collagen_synthesis.equal_frag_offset": 20},
+        "lower", "higher"),
+    # k42 (HA present): should PASS once cells have deposited HA.
+    "col_k42": ("Collagen",
+        {B+"collagen_synthesis.baseline_rate": 0},
+        {B+"collagen_synthesis.baseline_rate": 14},
+        "lower", "higher"),
+    # Control: same k42 change with HA_b = 0 (no HA ever). Expect off ≈ on:
+    # k42 only matters after HA appears.
+    "col_k42_noha": ("Collagen",
+        {B+"collagen_synthesis.baseline_rate": 0, B+"ha_synthesis.baseline": 0},
+        {B+"collagen_synthesis.baseline_rate": 14, B+"ha_synthesis.baseline": 0},
+        "lower", "higher"),
+
 }
 
 def load_jsonc(path):
