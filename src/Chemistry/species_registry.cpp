@@ -84,7 +84,7 @@ SpeciesRegistry SpeciesRegistry::from_config(const ChemicalEnvironmentConfig &cf
         SpeciesDescriptor desc;
         desc.id = s.id;
         desc.name = s.name;
-        desc.base_diffusivity = s.base_diffusivity_mm2_per_min;
+        desc.base_diffusivity = s.base_diffusivity_mm2_per_min * cfg.hindrance_factor; // D = D0 x H
         desc.concentration_channel = s.concentration_channel;
         desc.diffused_channel = s.diffused_channel;
         desc.secretion_channel = s.secretion_channel;

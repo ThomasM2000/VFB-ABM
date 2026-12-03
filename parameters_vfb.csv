@@ -74,3 +74,4 @@ Parameter Number,Parameter Name,Symbol,Mean,SD,Lower,Upper,Type,Vary?
 81,migration.chemotaxis_probability,p_c,0.5,,0,1,4,
 82,ecm_stiffness.beta,beta,0,,,,,N
 83,ecm_stiffness.g_ref_pa,G_ref,217,,,,,N
+84,chemistry.hindrance_factor,H,0.45,,0.3,0.5,4,

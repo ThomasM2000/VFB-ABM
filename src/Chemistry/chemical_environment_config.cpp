@@ -103,6 +103,11 @@ ChemicalEnvironmentConfig load_chemical_environment_config(const std::string &pa
     if (cfg.tick_interval_minutes <= 0.0)
         throw std::invalid_argument(
             "chemical environment config: tick_interval_minutes must be > 0");
+    /* D = D0 x H; base_diffusivity_mm2_per_min holds D0 (Young 1980). */
+    cfg.hindrance_factor = section.value("hindrance_factor", 1.0);
+    if (cfg.hindrance_factor <= 0.0)
+        throw std::invalid_argument(
+            "chemical environment config: hindrance_factor must be > 0");
 
     if (!section.contains("channels"))
         throw std::runtime_error("chemical environment config: channels required");

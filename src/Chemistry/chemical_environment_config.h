@@ -62,6 +62,8 @@ struct SpeciesConfigEntry {
 struct ChemicalEnvironmentConfig {
   std::string model;
   double tick_interval_minutes = 30.0;
+  /** Hindrance factor H: D = D0 x H for every species (Nicole, Nov 24). */
+  double hindrance_factor = 1.0;
   int channel_count = 0;
   int chemotaxis_channel = -1;
   std::string merge_chemotaxis_from_species;

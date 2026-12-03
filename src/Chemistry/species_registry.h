@@ -22,7 +22,7 @@ struct SpeciesDescriptor
 {
     SpeciesId id = -1;
     std::string name;
-    /** Base diffusivity (mm²/min) before swelling ratio Q is applied. */
+    /** D = D0 (Young 1980) x hindrance factor H, mm²/min. */
     double base_diffusivity = 0.0;
     /** Grid channel for stored concentration (e.g. pTNF). */
     int concentration_channel = -1;

@@ -26,6 +26,7 @@
     "model": "VFB",
     "description": "Diffusion, baselines, and tick length.",
     "tick_interval_minutes": 30,
+    "hindrance_factor": 0.45,
     "channels": {
       "count": 19,
       "chemotaxis": 18,
@@ -51,22 +52,22 @@
       "IL10": 0
     },
     "species": [
-      { "id": 0, "name": "TNF",  "base_diffusivity_mm2_per_min": 0.00018,
+      { "id": 0, "name": "TNF",  "base_diffusivity_mm2_per_min": 0.00601,
       "half_life_minutes": 33.6,
       "concentration_channel": 0, "diffused_channel": 6,  "secretion_channel": 12 },
-    { "id": 1, "name": "TGF",  "base_diffusivity_mm2_per_min": 0.000156,
+    { "id": 1, "name": "TGF",  "base_diffusivity_mm2_per_min": 0.00761,
       "half_life_minutes": 2.7,
       "concentration_channel": 1, "diffused_channel": 7,  "secretion_channel": 13 },
-    { "id": 2, "name": "FGF",  "base_diffusivity_mm2_per_min": 0.000177,
+    { "id": 2, "name": "FGF",  "base_diffusivity_mm2_per_min": 0.00870,
       "half_life_minutes": 46,
       "concentration_channel": 2, "diffused_channel": 8,  "secretion_channel": 14 },
-    { "id": 3, "name": "IL6",  "base_diffusivity_mm2_per_min": 0.000168,
+    { "id": 3, "name": "IL6",  "base_diffusivity_mm2_per_min": 0.00815,
       "half_life_minutes": 103,
       "concentration_channel": 3, "diffused_channel": 9,  "secretion_channel": 15 },
-    { "id": 4, "name": "IL8",  "base_diffusivity_mm2_per_min": 0.000228,
+    { "id": 4, "name": "IL8",  "base_diffusivity_mm2_per_min": 0.0108,
       "half_life_minutes": 24,
       "concentration_channel": 4, "diffused_channel": 10, "secretion_channel": 16 },
-    { "id": 5, "name": "IL10", "base_diffusivity_mm2_per_min": 0.000139,
+    { "id": 5, "name": "IL10", "base_diffusivity_mm2_per_min": 0.00671,
       "half_life_minutes": 60,
       "concentration_channel": 5, "diffused_channel": 11, "secretion_channel": 17 }
     ]
