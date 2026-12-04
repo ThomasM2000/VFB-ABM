@@ -168,7 +168,7 @@
         // "mesh_effect": 0.9942, // k53
         // "elasticity_effect": 0.0003109, // k54 (Table 5)
         "activating_strength": 1, // k55
-        "activating_offset": 0, // k56
+        "activating_offset": 1, // k56
         "move_probability": 0.5, // k57
         "same_patch_probability": 0.05, // k58
         "same_patch_effect": 10 // k59
