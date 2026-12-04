@@ -48,7 +48,7 @@ Parameter Number,Parameter Name,Symbol,Mean,SD,Lower,Upper,Type,Vary?
 51,ha_synthesis.hours_between,k51,1.0,4.95,0.1,10,1,
 52,ha_synthesis.baseline,k52,0.039,,0.020,0.058,4,
 55,ha_synthesis.activating_strength,k55,1.0,4.95,0.1,10,1,
-56,ha_synthesis.activating_offset,k56,0.0,5,0,10,4,
+56,ha_synthesis.activating_offset,k56,1,,,,,N
 57,ha_synthesis.move_probability,k57,0.5,0.475,0.05,1.0,1,
 58,ha_synthesis.same_patch_probability,k58,0.05,0.2475,0.005,0.5,1,
 59,ha_synthesis.same_patch_effect,k59,10.0,49.5,1,100,1,
